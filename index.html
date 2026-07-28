@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read More, Together — A Scholarly Practice Reading Group Guide</title>
+<meta name="description" content="A guide to starting and sustaining scholarly practice reading groups, with readings on Faculty Learning Communities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,600;9..144,0,700;9..144,1,400&family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,600;8..60,1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #FBF4E6;
+    --panel: #F5EAD5;
+    --panel-deep: #F0E1C4;
+    --ink: #2E1B0E;
+    --madder: #7C2D12;
+    --amber: #8A5A00;
+    --sage: #4A5D3A;
+    --rule: #D8C6A6;
+    --focus: #1D4ED8;
+    --measure: 62ch;
+    --step: 1.2rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: var(--step);
+    line-height: 1.65;
+  }
+
+  .skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: var(--madder); color: #FFF8EE;
+    padding: 0.75rem 1.25rem; z-index: 20; font-weight: 600;
+  }
+  .skip-link:focus { left: 1rem; top: 1rem; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ============ HEADER & NAVIGATION ============ */
+  header {
+    background: linear-gradient(180deg, #F7EDD9 0%, var(--parchment) 100%);
+    border-bottom: 5px double var(--madder);
+    padding: 1.5rem 0 4.5rem;
+  }
+
+  .top-nav {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .top-nav a {
+    font-family: "Fraunces", serif;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .top-nav a:hover {
+    color: var(--madder);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .eyebrow {
+    font-family: "Fraunces", serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--amber);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+    color: var(--madder);
+    text-wrap: balance;
+  }
+  h1 .title-accent {
+    color: var(--amber);
+  }
+  .subtitle {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--ink);
+    margin: 0 0 2rem;
+  }
+
+  .text-controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
+  .text-controls span { font-size: 1rem; font-weight: 600; }
+  .text-controls button {
+    font-family: "Fraunces", serif; font-weight: 600; font-size: 1.05rem;
+    background: #FFF9EF; color: var(--madder);
+    border: 2px solid var(--madder); border-radius: 6px;
+    padding: 0.4rem 0.9rem; cursor: pointer;
+    min-width: 3rem; min-height: 44px;
+  }
+  .text-controls button:hover { background: var(--madder); color: #FFF8EE; }
+
+  /* ============ DIVIDERS ============ */
+  .divider { display: block; width: 100%; height: 34px; margin: 3.25rem 0; color: var(--rule); }
+  .divider .accent { fill: var(--madder); }
+  .divider .accent-2 { fill: var(--amber); }
+
+  /* ============ TOP SECTION ============ */
+  .opening { padding-top: 4.5rem; }
+  .opening-text { 
+    max-width: var(--measure); 
+    margin: 0 auto; 
+  }
+  .opening p { font-size: 1.15em; margin-bottom: 1.5rem; }
+  .dropcap::first-letter {
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    float: left;
+    font-size: 4.4em;
+    line-height: 0.82;
+    padding: 0.06em 0.12em 0 0;
+    color: var(--madder);
+  }
+
+  .why {
+    background: var(--panel);
+    border-top: 3px solid var(--madder);
+    border-bottom: 3px solid var(--madder);
+    padding: 3.5rem 0;
+    margin: 4rem 0 0;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .why h2 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.15;
+    color: var(--madder);
+    margin: 0;
+    font-weight: 600;
+  }
+  .why p { margin: 0 0 1rem; max-width: var(--measure); }
+  .why p:last-child { margin-bottom: 0; }
+
+  /* ============ FEATURE CARDS ============ */
+  .features h2 {
+    font-family: "Fraunces", serif;
+    font-size: 1.9rem;
+    color: var(--madder);
+    text-align: center;
+    margin: 0 0 0.5rem;
+  }
+  .features .kicker {
+    text-align: center;
+    color: var(--amber);
+    font-family: "Fraunces", serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0 0 2rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    background: #FFFDF7;
+    border: 1px solid var(--rule);
+    border-top: 5px solid var(--amber);
+    border-radius: 4px;
+    padding: 2.5rem 1.75rem;
+  }
+  .card .glyph { color: var(--madder); margin-bottom: 1.25rem; display: block; }
+  .card h3 {
+    font-family: "Fraunces", serif;
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+    color: var(--madder);
+  }
+  .card p { margin: 0; font-size: 1em; }
+
+  /* ============ TWO-COLUMN ROWS ============ */
+  .rows { counter-reset: qrow; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+    padding: 3rem 0;
+    align-items: start;
+  }
+  .row + .row { border-top: 1px solid var(--rule); }
+
+  /* Left: the question */
+  .ask { position: sticky; top: 2rem; }
+  @media (max-width: 860px) { .ask { position: static; } }
+
+  .ask .num {
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .ask h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    line-height: 1.15;
+    color: var(--madder);
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+  .ask .question {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.05em;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+    border-top: 2px solid var(--madder);
+    padding-top: 0.85rem;
+    max-width: 24ch;
+  }
+
+  /* Right: the instructions */
+  .do { max-width: var(--measure); }
+  .do .do-label {
+    font-family: "Fraunces", serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--amber);
+    margin: 0 0 1rem;
+  }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 2.4rem;
+    margin-bottom: 1.35rem;
+  }
+  .steps li::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem; top: 0.62em;
+    width: 0.7rem; height: 0.7rem;
+    background: var(--madder);
+    transform: rotate(45deg);
+  }
+  .steps li:last-child { margin-bottom: 0; }
+
+  strong { color: var(--madder); }
+  a { color: var(--amber); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--madder); }
+
+  .aside {
+    background: var(--panel);
+    border-left: 5px solid var(--sage);
+    border-radius: 0 4px 4px 0;
+    padding: 1.25rem 1.4rem;
+    margin-top: 1.5rem;
+  }
+  .aside .label {
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .aside p { margin: 0; font-size: 0.97em; }
+
+  /* ============ FURTHER READING ============ */
+  .further {
+    background: var(--panel);
+    border-top: 5px double var(--madder);
+    padding: 3.5rem 0 4rem;
+    margin-top: 2rem;
+  }
+  .further > .wrap > h2 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    color: var(--madder);
+    margin: 0 0 0.75rem;
+  }
+  .further .intro { max-width: var(--measure); margin: 0 0 2.5rem; }
+
+  .reading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1.25rem;
+  }
+  .ref {
+    background: #FFFDF7;
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--madder);
+    border-radius: 0 4px 4px 0;
+    padding: 1.25rem 1.4rem;
+  }
+  .ref.anchor-ref {
+    border-left-color: var(--amber);
+    background: #FBF2DE;
+    grid-column: 1 / -1;
+  }
+  .badge {
+    display: inline-block;
+    font-family: "Fraunces", serif;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: #FFF8EE; background: var(--madder);
+    border-radius: 3px; padding: 0.2rem 0.55rem;
+    margin-bottom: 0.6rem;
+  }
+  .badge.gold { background: var(--amber); }
+  .ref .work { font-family: "Fraunces", serif; font-weight: 600; display: block; margin-bottom: 0.4rem; }
+  .ref .why-read { display: block; font-size: 0.95em; }
+
+  footer {
+    border-top: 5px double var(--madder);
+    padding: 2rem 0 3rem;
+    font-size: 0.95rem;
+  }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media (max-width: 860px) {
+    .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .row { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.5rem 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Main Navigation">
+      <a href="#main">About</a>
+      <a href="#why-h">Why Participate?</a>
+      <a href="#fr-h">Further Reading</a>
+      <a href="#">Contact Us</a>
+    </nav>
+    
+    <p class="eyebrow">A Scholarly Practice Reading Group Guide</p>
+    <h1>Read More,<br><span class="title-accent">Together</span></h1>
+    <p class="subtitle">One semester. Three articles. Six to twelve colleagues. From ideas to action.</p>
+    
+    <div class="text-controls" role="group" aria-label="Adjust text size">
+      <span aria-hidden="true">Text size:</span>
+      <button type="button" id="text-smaller" aria-label="Decrease text size">A−</button>
+      <button type="button" id="text-reset" aria-label="Reset text size">A</button>
+      <button type="button" id="text-larger" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="opening">
+    <div class="wrap">
+      <div class="opening-text">
+        <p class="dropcap">This guide has been created to help start or sustain reading groups in response to professional development goals, specific topics in educational research, or a desire to learn how other institutions and scholar-practitioners are meeting the challenges of the moment.</p>
+        <p>At work, reading in a new field or exploring a specific concept can feel like a luxury. Our days are structured by more urgent demands. However, staying current and developing innovative approaches to education requires timely reading and proposals informed by evidence. The RMT groups are designed to make the process more supportive, collaborative, and applied.</p>
+        <p>Each reading group is formed according to interests and short-term commitment, with a final product that sharpens thinking about applications — or adjustments — in practice. Below you'll find guidance for running your group, documenting its activity, and sharing it with others.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <svg class="divider" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line x1="0" y1="17" x2="455" y2="17" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="545" y1="17" x2="1000" y2="17" stroke="currentColor" stroke-width="1.5"/>
+        <rect class="accent" x="492" y="9" width="16" height="16" transform="rotate(45 500 17)"/>
+        <circle class="accent-2" cx="470" cy="17" r="3"/>
+        <circle class="accent-2" cx="530" cy="17" r="3"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <div class="wrap why-grid">
+      <h2 id="why-h">Why Read More, Together?</h2>
+      <div>
+        <p>Reading has changed dramatically. What we read professionally — and how closely we read it — varies depending on the tasks we are involved in. Short-term reading groups can take many forms. Distinct from popular reading groups, these are specialised activities to support advanced inquiry in teaching and learning.</p>
+        <p>RMT can also complement collaborative projects that require research and a shared understanding of specific texts. With a supportive structure, group discussions can advance your ability to translate ideas into practice or educational research.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="feat-h" style="padding-top:4.5rem;">
+    <div class="wrap">
+      <p class="kicker">The shape of a group</p>
+      <h2 id="feat-h">What are the features of a Scholarly Practice reading group?</h2>
+      <div class="cards" style="margin-top:2.5rem;">
+        
+        <div class="card">
+          <svg class="glyph" width="48" height="48" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="11" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17" cy="24" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M13 13.5 L14.5 20 M21 13.5 L19.5 20 M14.5 11 L19.5 11" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <h3>A cohort of 6–12</h3>
+          <p>A professional cohort interested in reading current research related to professional practice.</p>
+        </div>
+        
+        <div class="card">
+          <svg class="glyph" width="48" height="48" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <path d="M4 7 h11 a2 2 0 0 1 2 2 v18 a2 2 0 0 0 -2 -2 H4 z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M30 7 h-11 a2 2 0 0 0 -2 2 v18 a2 2 0 0 1 2 -2 H30 z" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h3>Across disciplines</h3>
+          <p>An opportunity to discuss issues across disciplines and roles, guided by recent or influential scholarship.</p>
+        </div>
+        
+        <div class="card">
+          <svg class="glyph" width="48" height="48" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+            <path d="M6 26 L6 8 a2 2 0 0 1 2-2 h12 l6 6 v14 a2 2 0 0 1 -2 2 H8 a2 2 0 0 1 -2 -2z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 6 v6 h6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 18 h12 M11 22 h8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <h3>Tied to real work</h3>
+          <p>A space to discuss articles or books relevant to planned initiatives or the early stages of collaborative projects.</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="wrap">
+      <svg class="divider" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 17 Q 250 2, 500 17 T 1000 17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M0 17 Q 250 32, 500 17 T 1000 17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle class="accent" cx="500" cy="17" r="5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="rows" aria-label="Running your reading group">
+    <div class="wrap">
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">01</span>
+          <h2>Getting Started</h2>
+          <p class="question">How do I start a group?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>Share a single reading with at least two other people to assess interest. If agreeable, ask them to consider two other people who might also want to join a semester-long reading group.</li>
+            <li>Invite recommendations for related readings, or schedule a meeting to find three articles using this guide.</li>
+            <li>Once you have selected the readings, designate a facilitator for each meeting to share discussion prompts. Taking turns in this role makes the group more lively and sustainable.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">02</span>
+          <h2>Selecting Readings</h2>
+          <p class="question">What should we read?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>Readings can come from any direction — but they must be <strong>scholarly, with a clear evidence base and method</strong>. A reading that seems significant to your field but remains stranded on your laptop can inspire a group. So can a text circulated to provoke new thinking in your unit, or a recent journal issue related to teaching and learning.</li>
+            <li>For recent research, consult <a href="https://consensus.app" rel="noopener">Consensus.app</a> by prompting a new term, practice, or problem. It specialises in recent research and is particularly strong in the learning sciences: prompt for distilled responses, access reference PDFs directly, and view citation and journal-ranking data alongside key quotes cited in other articles.</li>
+            <li>You can also review recent issues of field-specific pedagogy journals — Marketing Education, Academic Librarianship, Active Learning, and Learning Design among them.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">03</span>
+          <h2>Meeting Structure</h2>
+          <p class="question">How often do we meet?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>Each group should meet four times during the semester. Prioritize full attendance, distributing topics and roles before the first meeting.</li>
+            <li>Meet for one hour, making room for a review of questions, kickoff remarks, and discussion. Since each group member has their own reasons for reading, make your motivations clear while also acknowledging the interests of others. The reading group structure encourages deeper thinking across perspectives and can improve collaboration on other projects.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">04</span>
+          <h2>Facilitation</h2>
+          <p class="question">Who leads the discussion?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>Facilitating peer discussion is a skill. Take the opportunity to review sources below to learn more about what makes reading groups valuable in the workplace.</li>
+            <li>Discussion questions vary. You can access template questions from the SoTL team or develop your own questions as a group, shaped by your interest in the topic: What do you expect to learn? How has your perception of the topic, evidence and method changed after reading? What is relevant to your practice? What assumptions could you challenge? What might you read to complement or deepen understanding of a debate in the literature?</li>
+            <li>Rotating the facilitator role matters. Faculty who have studied their own reading circles describe rotating moderators as a leveling tool — every member gets an equal voice in shaping discussion, and no single discipline or rank dominates.</li>
+            <li>You may also want to record meetings and download the transcripts. This will allow you to quickly highlight elements of the discussion that are worth revisiting in the next meeting.</li>
+          </ul>
+        </div>
+      </div>
+
+      <svg class="divider" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line x1="0" y1="17" x2="420" y2="17" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="580" y1="17" x2="1000" y2="17" stroke="currentColor" stroke-width="1.5"/>
+        <rect class="accent-2" x="452" y="12" width="10" height="10" transform="rotate(45 457 17)"/>
+        <rect class="accent" x="492" y="9" width="16" height="16" transform="rotate(45 500 17)"/>
+        <rect class="accent-2" x="538" y="12" width="10" height="10" transform="rotate(45 543 17)"/>
+      </svg>
+
+      <div class="row" style="border-top:none;">
+        <div class="ask">
+          <span class="num" aria-hidden="true">05</span>
+          <h2>Invitations</h2>
+          <p class="question">Who should join?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>Anyone can join — but direct invitations often succeed better than open calls for participation.</li>
+            <li>A group should have <strong>at least six members</strong> to ensure varied viewpoints, yet <strong>fewer than twelve</strong> to promote participation of all members in each meeting.</li>
+            <li>If you need help finding additional members, contact the SoTL team for suggestions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">06</span>
+          <h2>Public Sharing</h2>
+          <p class="question">How do we share what we learned?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>At the end of a group, plan to share the insights gained from reading together and discussing relevant applications or critiques.</li>
+            <li>Creating a poster as a group can easily be shared in the SoTL-in-Motion Teams Channel.</li>
+            <li>You may also consider presenting in Week 7, in a department meeting, or at the SoTL Conference or Learning and Teaching Festival.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ask">
+          <span class="num" aria-hidden="true">07</span>
+          <h2>Next Steps</h2>
+          <p class="question">How can you use the reading group to take action?</p>
+        </div>
+        <div class="do">
+          <p class="do-label">What to do</p>
+          <ul class="steps">
+            <li>After you have shared in a wider discussion group — SoTL in Motion, a department meeting, Week 7, or a conference — ask whether you have plans to experiment with a new practice.</li>
+            <li>Do you want to reach out to an author or organisation to join a wider conversation?</li>
+            <li>Could the artifact be useful to share with others later? Give some thought to this in the weeks after your group concludes.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="further" aria-labelledby="fr-h">
+    <div class="wrap">
+      <p class="kicker" style="text-align:left; color:var(--amber); font-family:'Fraunces',serif; text-transform:uppercase; letter-spacing:0.16em; font-size:0.78rem; font-weight:600; margin:0 0 0.5rem;">Further Reading</p>
+      <h2 id="fr-h">Faculty Learning Communities</h2>
+      <p class="intro">Reading groups sit inside a larger tradition: the Faculty Learning Community (FLC). Milton Cox's foundational work anchors this list; the remaining readings — several located via <a href="https://consensus.app" rel="noopener">Consensus</a> — trace the model from its origins to reading circles, two-year colleges, and online communities.</p>
+
+      <div class="reading-grid">
+
+        <div class="ref anchor-ref">
+          <span class="badge gold">Central source</span>
+          <span class="work">Cox, M. D. (2004). <a href="https://ysu.edu/sites/default/files/Introduction_to_Faculty_Learning_Communities_by_Milt_Cox.pdf" rel="noopener">Introduction to Faculty Learning Communities</a>. <em>New Directions for Teaching and Learning</em>, 97, 5–23.</span>
+          <span class="why-read">The defining statement of the FLC model: cross-disciplinary groups of 6–15 faculty engaged in a year-long, collaborative program with a curriculum about enhancing teaching and learning. Start here — it supplies the vocabulary and design principles the rest of the list builds on. Its companion volume, <em>Building Faculty Learning Communities</em> (Cox &amp; Richlin, Eds., Jossey-Bass, 2004), offers practical chapters on starting, facilitating, and assessing FLCs.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Reading circles in action</span>
+          <span class="work">Hessling, P. A., Robinson, E. E., Capps, J. A., &amp; Gallardo-Williams, M. T. (2018). Cross-disciplinary reading circles. <em>The Journal of Faculty Development</em>, 32(3), 19–24.</span>
+          <span class="why-read">A first-person account of a voluntary circle — chemistry, education, entrepreneurship, faculty development — reading one book together, then turning discussion into a poster, a self-study, and this article. A model for the artifact afterlife.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Framework</span>
+          <span class="work">Tiong, N. D., et al. (2024). <a href="https://consensus.app/papers/details/9dd977e0f98d51f4a89ec10c947b7df5/?utm_source=claude_desktop" rel="noopener">An integrative conceptual framework for analysing professional learning processes in reading groups for teachers</a>. <em>Professional Development in Education</em>.</span>
+          <span class="why-read">Synthesises fragmented research on teacher book clubs and reading groups into one framework — useful if your group wants to understand <em>how</em> reading together produces professional learning.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Teaching-focused contexts</span>
+          <span class="work">Sipple, S., &amp; Lightner, R. (Eds.). (2023). <a href="https://consensus.app/papers/details/0b740471ceb95b15b983e1296773977b/?utm_source=claude_desktop" rel="noopener">Developing Faculty Learning Communities at Two-Year Colleges</a>.</span>
+          <span class="why-read">FLCs as a low-cost strategy where resources are thin: cross-disciplinary groups meeting over time to exchange experiences, foster community, and develop the scholarship of teaching.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Institutional change</span>
+          <span class="work">Mooney, J. (2018). <a href="https://consensus.app/papers/details/b64221ba8085583eae26e1a31ee6045e/?utm_source=claude_desktop" rel="noopener">Emergent Professional Learning Communities in Higher Education</a>. <em>Journal of Teaching and Learning</em>.</span>
+          <span class="why-read">Learning communities as more than professional development: over time they form microcultures that shift institutional policy and practice.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Knowledge sharing</span>
+          <span class="work">Clark, A. M., et al. (2023). <a href="https://consensus.app/papers/details/e72a950b53ed508ea6687e0226095560/?utm_source=claude_desktop" rel="noopener">Innovating Teaching Practice Through Professional Learning Communities</a>. <em>SAGE Open</em>.</span>
+          <span class="why-read">A social-network study showing how PLC members spread strategies across departments — and how participation led to further collaborative research and grants.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Online communities</span>
+          <span class="work">Tuffnell, C. (2021). <a href="https://consensus.app/papers/details/b918fe7e42ec5278885538aa1aabf5c9/?utm_source=claude_desktop" rel="noopener">Faculty learning communities: Supporting the development of online educators</a>. <em>Studies in Technology Enhanced Learning</em>.</span>
+          <span class="why-read">What FLCs look like when the group — and the teaching — moves online; useful for hybrid or distributed reading groups.</span>
+        </div>
+
+        <div class="ref">
+          <span class="badge">Literature circles</span>
+          <span class="work">Avcı, S., et al. (2019). <a href="https://consensus.app/papers/details/8ecbdcc8d5f6569b812c63623dfaad46/?utm_source=claude_desktop" rel="noopener">The Use of Literature Circle Technique in Teachers' Professional Development</a>. <em>Asian Journal of Education and Training</em>.</span>
+          <span class="why-read">A year-long action study of cross-subject teachers reading together — evidence that the circle format itself supports durable professional learning communities.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--madder);font-weight:600">Read More, Together</b> · A Scholarly Practice Reading Group Guide · Contact the SoTL team to join or start a group. Readings on Faculty Learning Communities curated with the help of <a href="https://consensus.app" rel="noopener">Consensus</a>.</p>
+  </div>
+</footer>
+
+<script>
+  var root = document.documentElement;
+  var sizes = ['1.0rem', '1.1rem', '1.2rem', '1.35rem', '1.55rem', '1.8rem'];
+  var idx = 2;
+  function apply() { root.style.setProperty('--step', sizes[idx]); }
+  document.getElementById('text-smaller').addEventListener('click', function () { if (idx > 0) { idx--; apply(); } });
+  document.getElementById('text-larger').addEventListener('click', function () { if (idx < sizes.length - 1) { idx++; apply(); } });
+  document.getElementById('text-reset').addEventListener('click', function () { idx = 2; apply(); });
+</script>
+</body>
+</html>
